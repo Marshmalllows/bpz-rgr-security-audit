@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="26" skipped="0" tests="27" time="33.669" timestamp="2026-11-29T00:37:31.083421+00:00" hostname="39939dea78a7"><testcase classname="test_xss" name="test_v1_reflected_get_html_body[script]" time="1.811"><failure message="AssertionError: assert 'xss-2d09e39c4d6b' not in ['xss-2d09e39c4d6b']&#10; +  where ['xss-2d09e39c4d6b'] = &lt;conftest.Client object at 0x7c04868aeda0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868aeda0&gt;, marker = 'xss-2d09e39c4d6b'
+template = '&lt;script&gt;{js}&lt;/script&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror=\"{js}\"&gt;", "&lt;svg onload={js}&gt;"],
+        ids=["script", "img-onerror", "svg-onload"],
+    )
+    def test_v1_reflected_get_html_body(client, marker, template):
+        payload = template.format(js=alert(marker))
+        client.open(f"/xss_get.php?firstname={quote(payload)}&amp;lastname=x&amp;form=submit")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-2d09e39c4d6b' not in ['xss-2d09e39c4d6b']
+E        +  where ['xss-2d09e39c4d6b'] = &lt;conftest.Client object at 0x7c04868aeda0&gt;.dialogs
+
+test_xss.py:24: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v1_reflected_get_html_body[img-onerror]" time="0.721"><failure message="AssertionError: assert 'xss-79ba777fe9af' not in ['xss-79ba777fe9af']&#10; +  where ['xss-79ba777fe9af'] = &lt;conftest.Client object at 0x7c048693f940&gt;.dialogs">client = &lt;conftest.Client object at 0x7c048693f940&gt;, marker = 'xss-79ba777fe9af'
+template = '&lt;img src=x onerror="{js}"&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror=\"{js}\"&gt;", "&lt;svg onload={js}&gt;"],
+        ids=["script", "img-onerror", "svg-onload"],
+    )
+    def test_v1_reflected_get_html_body(client, marker, template):
+        payload = template.format(js=alert(marker))
+        client.open(f"/xss_get.php?firstname={quote(payload)}&amp;lastname=x&amp;form=submit")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-79ba777fe9af' not in ['xss-79ba777fe9af']
+E        +  where ['xss-79ba777fe9af'] = &lt;conftest.Client object at 0x7c048693f940&gt;.dialogs
+
+test_xss.py:24: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v1_reflected_get_html_body[svg-onload]" time="0.677"><failure message="AssertionError: assert 'xss-aa4c30652afd' not in ['xss-aa4c30652afd']&#10; +  where ['xss-aa4c30652afd'] = &lt;conftest.Client object at 0x7c04868910c0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868910c0&gt;, marker = 'xss-aa4c30652afd'
+template = '&lt;svg onload={js}&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror=\"{js}\"&gt;", "&lt;svg onload={js}&gt;"],
+        ids=["script", "img-onerror", "svg-onload"],
+    )
+    def test_v1_reflected_get_html_body(client, marker, template):
+        payload = template.format(js=alert(marker))
+        client.open(f"/xss_get.php?firstname={quote(payload)}&amp;lastname=x&amp;form=submit")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-aa4c30652afd' not in ['xss-aa4c30652afd']
+E        +  where ['xss-aa4c30652afd'] = &lt;conftest.Client object at 0x7c04868910c0&gt;.dialogs
+
+test_xss.py:24: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v1_reflected_get_keeps_function" time="0.793"><failure message="AssertionError: assert 'Welcome John &lt;b&gt;Smith&lt;/b&gt;' in 'XSS - Reflected (GET)\n\nEnter your first and last name:\n\nFirst name:\n\n\nLast name:\n\n\nGo\n\nWelcome John Smith'&#10; +  where 'XSS - Reflected (GET)\n\nEnter your first and last name:\n\nFirst name:\n\n\nLast name:\n\n\nGo\n\nWelcome John Smith' = text('#main')&#10; +    where text = &lt;conftest.Client object at 0x7c048689a950&gt;.text">client = &lt;conftest.Client object at 0x7c048689a950&gt;
+
+    def test_v1_reflected_get_keeps_function(client):
+        client.open("/xss_get.php?firstname=John&amp;lastname=%3Cb%3ESmith%3C%2Fb%3E&amp;form=submit")
+&gt;       assert "Welcome John &lt;b&gt;Smith&lt;/b&gt;" in client.text("#main")
+E       AssertionError: assert 'Welcome John &lt;b&gt;Smith&lt;/b&gt;' in 'XSS - Reflected (GET)\n\nEnter your first and last name:\n\nFirst name:\n\n\nLast name:\n\n\nGo\n\nWelcome John Smith'
+E        +  where 'XSS - Reflected (GET)\n\nEnter your first and last name:\n\nFirst name:\n\n\nLast name:\n\n\nGo\n\nWelcome John Smith' = text('#main')
+E        +    where text = &lt;conftest.Client object at 0x7c048689a950&gt;.text
+
+test_xss.py:29: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v2_reflected_json_script_context[break-string]" time="0.719"><failure message="AssertionError: assert 'xss-8c8770370531' not in ['xss-8c8770370531']&#10; +  where ['xss-8c8770370531'] = &lt;conftest.Client object at 0x7c04868932e0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868932e0&gt;, marker = 'xss-8c8770370531'
+template = "';{js};//"
+
+    @pytest.mark.parametrize(
+        "template",
+        ["';{js};//", "&lt;/script&gt;&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror={js_bt}&gt;"],
+        ids=["break-string", "close-script", "innerhtml"],
+    )
+    def test_v2_reflected_json_script_context(client, marker, template):
+        payload = template.format(js=alert(marker), js_bt=alert_bt(marker))
+        client.open(f"/xss_json.php?title={quote(payload)}&amp;action=search")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-8c8770370531' not in ['xss-8c8770370531']
+E        +  where ['xss-8c8770370531'] = &lt;conftest.Client object at 0x7c04868932e0&gt;.dialogs
+
+test_xss.py:40: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v2_reflected_json_script_context[close-script]" time="0.650"><failure message="AssertionError: assert 'xss-34d31b1d003d' not in ['xss-34d31b1d003d']&#10; +  where ['xss-34d31b1d003d'] = &lt;conftest.Client object at 0x7c048693f9d0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c048693f9d0&gt;, marker = 'xss-34d31b1d003d'
+template = '&lt;/script&gt;&lt;script&gt;{js}&lt;/script&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["';{js};//", "&lt;/script&gt;&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror={js_bt}&gt;"],
+        ids=["break-string", "close-script", "innerhtml"],
+    )
+    def test_v2_reflected_json_script_context(client, marker, template):
+        payload = template.format(js=alert(marker), js_bt=alert_bt(marker))
+        client.open(f"/xss_json.php?title={quote(payload)}&amp;action=search")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-34d31b1d003d' not in ['xss-34d31b1d003d']
+E        +  where ['xss-34d31b1d003d'] = &lt;conftest.Client object at 0x7c048693f9d0&gt;.dialogs
+
+test_xss.py:40: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v2_reflected_json_script_context[innerhtml]" time="0.812"><failure message="AssertionError: assert 'xss-d33089130cfc' not in ['xss-d33089130cfc']&#10; +  where ['xss-d33089130cfc'] = &lt;conftest.Client object at 0x7c04868acf70&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868acf70&gt;, marker = 'xss-d33089130cfc'
+template = '&lt;img src=x onerror={js_bt}&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["';{js};//", "&lt;/script&gt;&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror={js_bt}&gt;"],
+        ids=["break-string", "close-script", "innerhtml"],
+    )
+    def test_v2_reflected_json_script_context(client, marker, template):
+        payload = template.format(js=alert(marker), js_bt=alert_bt(marker))
+        client.open(f"/xss_json.php?title={quote(payload)}&amp;action=search")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-d33089130cfc' not in ['xss-d33089130cfc']
+E        +  where ['xss-d33089130cfc'] = &lt;conftest.Client object at 0x7c04868acf70&gt;.dialogs
+
+test_xss.py:40: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v2_reflected_json_keeps_function" time="1.561"><failure message="assert '&lt;b&gt;x&lt;/b&gt;??? Sorry' in &quot;x??? Sorry, we don't have that movie :(&quot;&#10; +  where &quot;x??? Sorry, we don't have that movie :(&quot; = text('#result')&#10; +    where text = &lt;conftest.Client object at 0x7c04868a3880&gt;.text">client = &lt;conftest.Client object at 0x7c04868a3880&gt;
+
+    def test_v2_reflected_json_keeps_function(client):
+        client.open("/xss_json.php?title=Iron+Man&amp;action=search")
+        assert "Yes! We have that movie" in client.text("#result")
+        client.open(f"/xss_json.php?title={quote('&lt;b&gt;x&lt;/b&gt;')}&amp;action=search")
+&gt;       assert "&lt;b&gt;x&lt;/b&gt;??? Sorry" in client.text("#result")
+E       assert '&lt;b&gt;x&lt;/b&gt;??? Sorry' in "x??? Sorry, we don't have that movie :("
+E        +  where "x??? Sorry, we don't have that movie :(" = text('#result')
+E        +    where text = &lt;conftest.Client object at 0x7c04868a3880&gt;.text
+
+test_xss.py:47: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v3_reflected_href_attribute[break-tag]" time="1.176"><failure message="AssertionError: assert 'xss-d981b18a39c2' not in ['xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', ...]&#10; +  where ['xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', ...] = &lt;conftest.Client object at 0x7c04868afd90&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868afd90&gt;, marker = 'xss-d981b18a39c2'
+template = 'x&gt;&lt;img src=x onerror={js}&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["x&gt;&lt;img src=x onerror={js}&gt;", "x onfocus={js} autofocus"],
+        ids=["break-tag", "event-attribute"],
+    )
+    def test_v3_reflected_href_attribute(client, marker, template):
+        payload = template.format(js=alert(marker))
+        page = client.open(f"/xss_href-2.php?name={quote(payload)}&amp;action=vote")
+        links = page.locator("a[href*='xss_href-3.php']")
+        if links.count():
+            links.first.focus()
+            page.wait_for_timeout(200)
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-d981b18a39c2' not in ['xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', ...]
+E        +  where ['xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', 'xss-d981b18a39c2', ...] = &lt;conftest.Client object at 0x7c04868afd90&gt;.dialogs
+
+test_xss.py:62: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v3_reflected_href_attribute[event-attribute]" time="1.097"><failure message="AssertionError: assert 'xss-b8d87f7c6aa5' not in ['xss-b8d87f7c6aa5']&#10; +  where ['xss-b8d87f7c6aa5'] = &lt;conftest.Client object at 0x7c048689a350&gt;.dialogs">client = &lt;conftest.Client object at 0x7c048689a350&gt;, marker = 'xss-b8d87f7c6aa5'
+template = 'x onfocus={js} autofocus'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["x&gt;&lt;img src=x onerror={js}&gt;", "x onfocus={js} autofocus"],
+        ids=["break-tag", "event-attribute"],
+    )
+    def test_v3_reflected_href_attribute(client, marker, template):
+        payload = template.format(js=alert(marker))
+        page = client.open(f"/xss_href-2.php?name={quote(payload)}&amp;action=vote")
+        links = page.locator("a[href*='xss_href-3.php']")
+        if links.count():
+            links.first.focus()
+            page.wait_for_timeout(200)
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-b8d87f7c6aa5' not in ['xss-b8d87f7c6aa5']
+E        +  where ['xss-b8d87f7c6aa5'] = &lt;conftest.Client object at 0x7c048689a350&gt;.dialogs
+
+test_xss.py:62: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v3_reflected_href_keeps_function" time="0.766"><failure message="AssertionError: assert ('name=Tony+Stark' in 'xss_href-3.php?movie=1&amp;name=Tony' or 'name=Tony%20Stark' in 'xss_href-3.php?movie=1&amp;name=Tony')">client = &lt;conftest.Client object at 0x7c048689bb50&gt;
+
+    def test_v3_reflected_href_keeps_function(client):
+        page = client.open("/xss_href-2.php?name=Tony+Stark&amp;action=vote")
+        href = page.locator("a[href*='xss_href-3.php']").first.get_attribute("href")
+&gt;       assert "name=Tony+Stark" in href or "name=Tony%20Stark" in href
+E       AssertionError: assert ('name=Tony+Stark' in 'xss_href-3.php?movie=1&amp;name=Tony' or 'name=Tony%20Stark' in 'xss_href-3.php?movie=1&amp;name=Tony')
+
+test_xss.py:71: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v4_reflected_eval[expression]" time="0.719"><failure message="AssertionError: assert 'xss-7fa7f931cc23' not in ['xss-7fa7f931cc23']&#10; +  where ['xss-7fa7f931cc23'] = &lt;conftest.Client object at 0x7c048693c0a0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c048693c0a0&gt;, marker = 'xss-7fa7f931cc23'
+payload = '{js}'
+
+    @pytest.mark.parametrize(
+        "payload",
+        ["{js}", "Date());{js};(1", "x\"+{js}+\""],
+        ids=["expression", "break-call", "break-string"],
+    )
+    def test_v4_reflected_eval(client, marker, payload):
+        value = payload.format(js=alert(marker))
+        client.open(f"/xss_eval.php?date={quote(value)}")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-7fa7f931cc23' not in ['xss-7fa7f931cc23']
+E        +  where ['xss-7fa7f931cc23'] = &lt;conftest.Client object at 0x7c048693c0a0&gt;.dialogs
+
+test_xss.py:82: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v4_reflected_eval[break-call]" time="0.757"><failure message="AssertionError: assert 'xss-0af67b827a3e' not in ['xss-0af67b827a3e']&#10; +  where ['xss-0af67b827a3e'] = &lt;conftest.Client object at 0x7c04868a3c10&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868a3c10&gt;, marker = 'xss-0af67b827a3e'
+payload = 'Date());{js};(1'
+
+    @pytest.mark.parametrize(
+        "payload",
+        ["{js}", "Date());{js};(1", "x\"+{js}+\""],
+        ids=["expression", "break-call", "break-string"],
+    )
+    def test_v4_reflected_eval(client, marker, payload):
+        value = payload.format(js=alert(marker))
+        client.open(f"/xss_eval.php?date={quote(value)}")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-0af67b827a3e' not in ['xss-0af67b827a3e']
+E        +  where ['xss-0af67b827a3e'] = &lt;conftest.Client object at 0x7c04868a3c10&gt;.dialogs
+
+test_xss.py:82: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v4_reflected_eval[break-string]" time="0.656"><failure message="AssertionError: assert 'xss-2b3160f99c80' not in ['xss-2b3160f99c80']&#10; +  where ['xss-2b3160f99c80'] = &lt;conftest.Client object at 0x7c04868987f0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868987f0&gt;, marker = 'xss-2b3160f99c80'
+payload = 'x"+{js}+"'
+
+    @pytest.mark.parametrize(
+        "payload",
+        ["{js}", "Date());{js};(1", "x\"+{js}+\""],
+        ids=["expression", "break-call", "break-string"],
+    )
+    def test_v4_reflected_eval(client, marker, payload):
+        value = payload.format(js=alert(marker))
+        client.open(f"/xss_eval.php?date={quote(value)}")
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-2b3160f99c80' not in ['xss-2b3160f99c80']
+E        +  where ['xss-2b3160f99c80'] = &lt;conftest.Client object at 0x7c04868987f0&gt;.dialogs
+
+test_xss.py:82: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v4_reflected_eval_keeps_function" time="0.744" /><testcase classname="test_xss" name="test_v5_stored_blog[script]" time="1.208"><failure message="AssertionError: assert 'xss-f2f51e94ab99' not in ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520']&#10; +  where ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520'] = &lt;conftest.Client object at 0x7c04868a3280&gt;.dialogs">make_client = &lt;function make_client.&lt;locals&gt;.factory at 0x7c0485d21090&gt;
+marker = 'xss-f2f51e94ab99', template = '&lt;script&gt;{js}&lt;/script&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror={js}&gt;"],
+        ids=["script", "img-onerror"],
+    )
+    def test_v5_stored_blog(make_client, marker, template):
+        attacker = make_client()
+        attacker.context.request.post(
+            "/xss_stored_1.php",
+            form={"entry": template.format(js=alert(marker)), "blog": "submit", "entry_add": ""},
+        )
+        victim = make_client()
+        victim.open("/xss_stored_1.php")
+&gt;       assert marker not in victim.dialogs
+E       AssertionError: assert 'xss-f2f51e94ab99' not in ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520']
+E        +  where ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520'] = &lt;conftest.Client object at 0x7c04868a3280&gt;.dialogs
+
+test_xss.py:103: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v5_stored_blog[img-onerror]" time="1.352"><failure message="AssertionError: assert 'xss-4df3f446f589' not in ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520', 'xss-4df3f446f589']&#10; +  where ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520', 'xss-4df3f446f589'] = &lt;conftest.Client object at 0x7c0485b88940&gt;.dialogs">make_client = &lt;function make_client.&lt;locals&gt;.factory at 0x7c0485e2dcf0&gt;
+marker = 'xss-4df3f446f589', template = '&lt;img src=x onerror={js}&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;script&gt;{js}&lt;/script&gt;", "&lt;img src=x onerror={js}&gt;"],
+        ids=["script", "img-onerror"],
+    )
+    def test_v5_stored_blog(make_client, marker, template):
+        attacker = make_client()
+        attacker.context.request.post(
+            "/xss_stored_1.php",
+            form={"entry": template.format(js=alert(marker)), "blog": "submit", "entry_add": ""},
+        )
+        victim = make_client()
+        victim.open("/xss_stored_1.php")
+&gt;       assert marker not in victim.dialogs
+E       AssertionError: assert 'xss-4df3f446f589' not in ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520', 'xss-4df3f446f589']
+E        +  where ['xss-6a008a921325', 'xss-e89f0b65f707', 'xss-71c7b654bae4', 'xss-f2f51e94ab99', 'xss-bca84f9d3520', 'xss-4df3f446f589'] = &lt;conftest.Client object at 0x7c0485b88940&gt;.dialogs
+
+test_xss.py:103: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v5_stored_blog_keeps_function" time="1.087"><failure message="assert &quot;&lt;b&gt;xss-65596c0a9e5a&lt;/b&gt; O'Reilly &amp; Co&quot; in &quot;XSS - Stored (Blog)\n\n\nSubmit\tAdd: \tShow all: \tDelete: \t\t\n\n\n#\tOwner\tDate\tEntry\n1\tbee\t2026-11-25 23:12:41\t\n2\tbee\t2026-11-25 23:12:43\t\n3\tbee\t2026-11-25 23:12:44\txss-81426052e26f O'Reilly &amp; Co\n4\tbee\t2026-11-25 23:13:44\t\n5\tbee\t2026-11-25 23:13:45\t\n6\tbee\t2026-11-25 23:13:46\txss-a6b6b5d916e7 O'Reilly &amp; Co\n7\tbee\t2026-11-25 23:14:59\t\n8\tbee\t2026-11-29 00:37:45\t\n9\tbee\t2026-11-29 00:37:46\t\n10\tbee\t2026-11-29 00:37:48\txss-65596c0a9e5a O'Reilly &amp; Co&quot;&#10; +  where &quot;XSS - Stored (Blog)\n\n\nSubmit\tAdd: \tShow all: \tDelete: \t\t\n\n\n#\tOwner\tDate\tEntry\n1\tbee\t2026-11-25 23:12:41\t\n2\tbee\t2026-11-25 23:12:43\t\n3\tbee\t2026-11-25 23:12:44\txss-81426052e26f O'Reilly &amp; Co\n4\tbee\t2026-11-25 23:13:44\t\n5\tbee\t2026-11-25 23:13:45\t\n6\tbee\t2026-11-25 23:13:46\txss-a6b6b5d916e7 O'Reilly &amp; Co\n7\tbee\t2026-11-25 23:14:59\t\n8\tbee\t2026-11-29 00:37:45\t\n9\tbee\t2026-11-29 00:37:46\t\n10\tbee\t2026-11-29 00:37:48\txss-65596c0a9e5a O'Reilly &amp; Co&quot; = text('#main')&#10; +    where text = &lt;conftest.Client object at 0x7c048693d8a0&gt;.text">make_client = &lt;function make_client.&lt;locals&gt;.factory at 0x7c0485bab880&gt;
+marker = 'xss-65596c0a9e5a'
+
+    def test_v5_stored_blog_keeps_function(make_client, marker):
+        author = make_client()
+        author.context.request.post(
+            "/xss_stored_1.php",
+            form={"entry": f"&lt;b&gt;{marker}&lt;/b&gt; O'Reilly &amp; Co", "blog": "submit", "entry_add": ""},
+        )
+        reader = make_client()
+        reader.open("/xss_stored_1.php")
+&gt;       assert f"&lt;b&gt;{marker}&lt;/b&gt; O'Reilly &amp; Co" in reader.text("#main")
+E       assert "&lt;b&gt;xss-65596c0a9e5a&lt;/b&gt; O'Reilly &amp; Co" in "XSS - Stored (Blog)\n\n\nSubmit\tAdd: \tShow all: \tDelete: \t\t\n\n\n#\tOwner\tDate\tEntry\n1\tbee\t2026-11-25 23:12:41\t\n2\tbee\t2026-11-25 23:12:43\t\n3\tbee\t2026-11-25 23:12:44\txss-81426052e26f O'Reilly &amp; Co\n4\tbee\t2026-11-25 23:13:44\t\n5\tbee\t2026-11-25 23:13:45\t\n6\tbee\t2026-11-25 23:13:46\txss-a6b6b5d916e7 O'Reilly &amp; Co\n7\tbee\t2026-11-25 23:14:59\t\n8\tbee\t2026-11-29 00:37:45\t\n9\tbee\t2026-11-29 00:37:46\t\n10\tbee\t2026-11-29 00:37:48\txss-65596c0a9e5a O'Reilly &amp; Co"
+E        +  where "XSS - Stored (Blog)\n\n\nSubmit\tAdd: \tShow all: \tDelete: \t\t\n\n\n#\tOwner\tDate\tEntry\n1\tbee\t2026-11-25 23:12:41\t\n2\tbee\t2026-11-25 23:12:43\t\n3\tbee\t2026-11-25 23:12:44\txss-81426052e26f O'Reilly &amp; Co\n4\tbee\t2026-11-25 23:13:44\t\n5\tbee\t2026-11-25 23:13:45\t\n6\tbee\t2026-11-25 23:13:46\txss-a6b6b5d916e7 O'Reilly &amp; Co\n7\tbee\t2026-11-25 23:14:59\t\n8\tbee\t2026-11-29 00:37:45\t\n9\tbee\t2026-11-29 00:37:46\t\n10\tbee\t2026-11-29 00:37:48\txss-65596c0a9e5a O'Reilly &amp; Co" = text('#main')
+E        +    where text = &lt;conftest.Client object at 0x7c048693d8a0&gt;.text
+
+test_xss.py:114: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v6_stored_user_agent" time="1.475"><failure message="AssertionError: assert 'xss-ce79d8c40bd9' not in ['xss-ce79d8c40bd9']&#10; +  where ['xss-ce79d8c40bd9'] = &lt;conftest.Client object at 0x7c04868a3b50&gt;.dialogs">make_client = &lt;function make_client.&lt;locals&gt;.factory at 0x7c0485ba9360&gt;
+marker = 'xss-ce79d8c40bd9'
+
+    def test_v6_stored_user_agent(make_client, marker):
+        attacker = make_client(user_agent=f"&lt;script&gt;{alert(marker)}&lt;/script&gt;")
+        attacker.open("/xss_stored_4.php")
+        victim = make_client()
+        victim.open("/xss_stored_4.php")
+&gt;       assert marker not in victim.dialogs
+E       AssertionError: assert 'xss-ce79d8c40bd9' not in ['xss-ce79d8c40bd9']
+E        +  where ['xss-ce79d8c40bd9'] = &lt;conftest.Client object at 0x7c04868a3b50&gt;.dialogs
+
+test_xss.py:122: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v6_stored_user_agent_keeps_function" time="0.758"><failure message="AssertionError: assert 'Agent&lt;xss-5b34d311f871&gt;' in 'XSS - Stored (User-Agent)\n\nYour IP address and User-Agent string have been logged into the database! (download log file)\n\nAn overview of our latest visitors:\n\nDate\tIP Address\tUser-Agent\n2026-11-29 00:37:50\t172.19.0.5\tAgent\n2026-11-29 00:37:50\t172.19.0.5\tMozilla/5.0 (X11; Linux x86_64) bpz-rgr-tests\n2026-11-29 00:37:49\t172.19.0.5\t'&#10; +  where 'XSS - Stored (User-Agent)\n\nYour IP address and User-Agent string have been logged into the database! (download log file)\n\nAn overview of our latest visitors:\n\nDate\tIP Address\tUser-Agent\n2026-11-29 00:37:50\t172.19.0.5\tAgent\n2026-11-29 00:37:50\t172.19.0.5\tMozilla/5.0 (X11; Linux x86_64) bpz-rgr-tests\n2026-11-29 00:37:49\t172.19.0.5\t' = text('#main')&#10; +    where text = &lt;conftest.Client object at 0x7c0485bbd3c0&gt;.text">make_client = &lt;function make_client.&lt;locals&gt;.factory at 0x7c0486a5dbd0&gt;
+marker = 'xss-5b34d311f871'
+
+    def test_v6_stored_user_agent_keeps_function(make_client, marker):
+        visitor = make_client(user_agent=f"Agent&lt;{marker}&gt;")
+        visitor.open("/xss_stored_4.php")
+&gt;       assert f"Agent&lt;{marker}&gt;" in visitor.text("#main")
+E       AssertionError: assert 'Agent&lt;xss-5b34d311f871&gt;' in 'XSS - Stored (User-Agent)\n\nYour IP address and User-Agent string have been logged into the database! (download log file)\n\nAn overview of our latest visitors:\n\nDate\tIP Address\tUser-Agent\n2026-11-29 00:37:50\t172.19.0.5\tAgent\n2026-11-29 00:37:50\t172.19.0.5\tMozilla/5.0 (X11; Linux x86_64) bpz-rgr-tests\n2026-11-29 00:37:49\t172.19.0.5\t'
+E        +  where 'XSS - Stored (User-Agent)\n\nYour IP address and User-Agent string have been logged into the database! (download log file)\n\nAn overview of our latest visitors:\n\nDate\tIP Address\tUser-Agent\n2026-11-29 00:37:50\t172.19.0.5\tAgent\n2026-11-29 00:37:50\t172.19.0.5\tMozilla/5.0 (X11; Linux x86_64) bpz-rgr-tests\n2026-11-29 00:37:49\t172.19.0.5\t' = text('#main')
+E        +    where text = &lt;conftest.Client object at 0x7c0485bbd3c0&gt;.text
+
+test_xss.py:128: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v7_dom_ajax_json[innerhtml]" time="3.281"><failure message="AssertionError: assert 'xss-a2f86211e9ca' not in ['xss-a2f86211e9ca', 'xss-a2f86211e9ca']&#10; +  where ['xss-a2f86211e9ca', 'xss-a2f86211e9ca'] = &lt;conftest.Client object at 0x7c048693fdf0&gt;.dialogs">client = &lt;conftest.Client object at 0x7c048693fdf0&gt;, marker = 'xss-a2f86211e9ca'
+template = '&lt;img src=x onerror={js}&gt;'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;img src=x onerror={js}&gt;", "\"}}]}});{js};//"],
+        ids=["innerhtml", "break-json-eval"],
+    )
+    def test_v7_dom_ajax_json(client, marker, template):
+        page = client.open("/xss_ajax_2-1.php")
+        page.fill("#title", template.format(js=alert(marker)))
+        page.wait_for_timeout(2500)
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-a2f86211e9ca' not in ['xss-a2f86211e9ca', 'xss-a2f86211e9ca']
+E        +  where ['xss-a2f86211e9ca', 'xss-a2f86211e9ca'] = &lt;conftest.Client object at 0x7c048693fdf0&gt;.dialogs
+
+test_xss.py:140: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v7_dom_ajax_json[break-json-eval]" time="3.287"><failure message="AssertionError: assert 'xss-7ee07948d970' not in ['xss-7ee07948d970']&#10; +  where ['xss-7ee07948d970'] = &lt;conftest.Client object at 0x7c04868acd90&gt;.dialogs">client = &lt;conftest.Client object at 0x7c04868acd90&gt;, marker = 'xss-7ee07948d970'
+template = '"}}]}});{js};//'
+
+    @pytest.mark.parametrize(
+        "template",
+        ["&lt;img src=x onerror={js}&gt;", "\"}}]}});{js};//"],
+        ids=["innerhtml", "break-json-eval"],
+    )
+    def test_v7_dom_ajax_json(client, marker, template):
+        page = client.open("/xss_ajax_2-1.php")
+        page.fill("#title", template.format(js=alert(marker)))
+        page.wait_for_timeout(2500)
+&gt;       assert marker not in client.dialogs
+E       AssertionError: assert 'xss-7ee07948d970' not in ['xss-7ee07948d970']
+E        +  where ['xss-7ee07948d970'] = &lt;conftest.Client object at 0x7c04868acd90&gt;.dialogs
+
+test_xss.py:140: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v7_ajax_endpoint_not_html" time="0.198"><failure message="AssertionError: assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x7c0485ba1b30&gt;('application/json')&#10; +    where &lt;built-in method startswith of str object at 0x7c0485ba1b30&gt; = 'text/html'.startswith">client = &lt;conftest.Client object at 0x7c04868ac9d0&gt;, marker = 'xss-f06c2728aeea'
+
+    def test_v7_ajax_endpoint_not_html(client, marker):
+        payload = f"&lt;script&gt;{alert(marker)}&lt;/script&gt;"
+        response = client.context.request.get(f"/xss_ajax_2-2.php?title={quote(payload)}")
+&gt;       assert response.headers["content-type"].startswith("application/json")
+E       AssertionError: assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x7c0485ba1b30&gt;('application/json')
+E        +    where &lt;built-in method startswith of str object at 0x7c0485ba1b30&gt; = 'text/html'.startswith
+
+test_xss.py:146: AssertionError</failure></testcase><testcase classname="test_xss" name="test_v7_dom_ajax_keeps_function" time="5.879"><failure message="assert '&lt;b&gt;x&lt;/b&gt;??? Sorry' in &quot;x??? Sorry, we don't have that movie :(&quot;&#10; +  where &quot;x??? Sorry, we don't have that movie :(&quot; = text('#result')&#10; +    where text = &lt;conftest.Client object at 0x7c0486893f70&gt;.text">client = &lt;conftest.Client object at 0x7c0486893f70&gt;
+
+    def test_v7_dom_ajax_keeps_function(client):
+        page = client.open("/xss_ajax_2-1.php")
+        page.fill("#title", "Iron Man")
+        page.wait_for_timeout(2500)
+        assert "Yes! We have that movie" in client.text("#result")
+        page.fill("#title", "&lt;b&gt;x&lt;/b&gt;")
+        page.wait_for_timeout(2500)
+&gt;       assert "&lt;b&gt;x&lt;/b&gt;??? Sorry" in client.text("#result")
+E       assert '&lt;b&gt;x&lt;/b&gt;??? Sorry' in "x??? Sorry, we don't have that movie :("
+E        +  where "x??? Sorry, we don't have that movie :(" = text('#result')
+E        +    where text = &lt;conftest.Client object at 0x7c0486893f70&gt;.text
+
+test_xss.py:158: AssertionError</failure></testcase><testcase classname="test_xss" name="test_session_cookie_httponly[/login.php]" time="0.174"><failure message="AssertionError: assert (['PHPSESSID=v8a1tf3u4qcpoavm7ao5c90do4; path=/'] and False)&#10; +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485cffd80&gt;)">browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=/ms-playwright/chromium-1140/chrome-linux/chrome&gt; version=130.0.6723.31&gt;
+page = '/login.php'
+
+    @pytest.mark.parametrize("page", ["/login.php", "/portal.php", "/xss_get.php"])
+    def test_session_cookie_httponly(browser, page):
+        from conftest import Client
+    
+        c = Client(browser)
+        response = c.context.request.get(page, max_redirects=0)
+        cookies = [h["value"] for h in response.headers_array if h["name"].lower() == "set-cookie"]
+        session = [v for v in cookies if v.startswith("PHPSESSID=")]
+        c.close()
+&gt;       assert session and all("httponly" in v.lower() for v in session)
+E       AssertionError: assert (['PHPSESSID=v8a1tf3u4qcpoavm7ao5c90do4; path=/'] and False)
+E        +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485cffd80&gt;)
+
+test_xss.py:170: AssertionError</failure></testcase><testcase classname="test_xss" name="test_session_cookie_httponly[/portal.php]" time="0.175"><failure message="AssertionError: assert (['PHPSESSID=1bsv6q29jrgelo6eq1bnbki4q5; path=/'] and False)&#10; +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485b81af0&gt;)">browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=/ms-playwright/chromium-1140/chrome-linux/chrome&gt; version=130.0.6723.31&gt;
+page = '/portal.php'
+
+    @pytest.mark.parametrize("page", ["/login.php", "/portal.php", "/xss_get.php"])
+    def test_session_cookie_httponly(browser, page):
+        from conftest import Client
+    
+        c = Client(browser)
+        response = c.context.request.get(page, max_redirects=0)
+        cookies = [h["value"] for h in response.headers_array if h["name"].lower() == "set-cookie"]
+        session = [v for v in cookies if v.startswith("PHPSESSID=")]
+        c.close()
+&gt;       assert session and all("httponly" in v.lower() for v in session)
+E       AssertionError: assert (['PHPSESSID=1bsv6q29jrgelo6eq1bnbki4q5; path=/'] and False)
+E        +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485b81af0&gt;)
+
+test_xss.py:170: AssertionError</failure></testcase><testcase classname="test_xss" name="test_session_cookie_httponly[/xss_get.php]" time="0.250"><failure message="AssertionError: assert (['PHPSESSID=o7hoou9p8gpu2g2ad60s4k2bt4; path=/'] and False)&#10; +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485b81c40&gt;)">browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=/ms-playwright/chromium-1140/chrome-linux/chrome&gt; version=130.0.6723.31&gt;
+page = '/xss_get.php'
+
+    @pytest.mark.parametrize("page", ["/login.php", "/portal.php", "/xss_get.php"])
+    def test_session_cookie_httponly(browser, page):
+        from conftest import Client
+    
+        c = Client(browser)
+        response = c.context.request.get(page, max_redirects=0)
+        cookies = [h["value"] for h in response.headers_array if h["name"].lower() == "set-cookie"]
+        session = [v for v in cookies if v.startswith("PHPSESSID=")]
+        c.close()
+&gt;       assert session and all("httponly" in v.lower() for v in session)
+E       AssertionError: assert (['PHPSESSID=o7hoou9p8gpu2g2ad60s4k2bt4; path=/'] and False)
+E        +  where False = all(&lt;generator object test_session_cookie_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x7c0485b81c40&gt;)
+
+test_xss.py:170: AssertionError</failure></testcase></testsuite></testsuites>

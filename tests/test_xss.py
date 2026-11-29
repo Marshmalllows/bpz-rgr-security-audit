@@ -158,11 +158,12 @@ def test_v7_dom_ajax_keeps_function(client):
     assert "<b>x</b>??? Sorry" in client.text("#result")
 
 
-def test_session_cookie_httponly(browser):
+@pytest.mark.parametrize("page", ["/login.php", "/portal.php", "/xss_get.php"])
+def test_session_cookie_httponly(browser, page):
     from conftest import Client
 
     c = Client(browser)
-    response = c.context.request.get("/login.php")
+    response = c.context.request.get(page, max_redirects=0)
     cookies = [h["value"] for h in response.headers_array if h["name"].lower() == "set-cookie"]
     session = [v for v in cookies if v.startswith("PHPSESSID=")]
     c.close()

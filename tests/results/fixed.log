@@ -1,0 +1,64 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.3.3, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /tests
+collecting ... collected 27 items
+
+test_xss.py::test_v1_reflected_get_html_body[script] PASSED              [  3%]
+test_xss.py::test_v1_reflected_get_html_body[img-onerror] PASSED         [  7%]
+test_xss.py::test_v1_reflected_get_html_body[svg-onload] PASSED          [ 11%]
+test_xss.py::test_v1_reflected_get_keeps_function PASSED                 [ 14%]
+test_xss.py::test_v2_reflected_json_script_context[break-string] PASSED  [ 18%]
+test_xss.py::test_v2_reflected_json_script_context[close-script] PASSED  [ 22%]
+test_xss.py::test_v2_reflected_json_script_context[innerhtml] PASSED     [ 25%]
+test_xss.py::test_v2_reflected_json_keeps_function PASSED                [ 29%]
+test_xss.py::test_v3_reflected_href_attribute[break-tag] PASSED          [ 33%]
+test_xss.py::test_v3_reflected_href_attribute[event-attribute] PASSED    [ 37%]
+test_xss.py::test_v3_reflected_href_keeps_function PASSED                [ 40%]
+test_xss.py::test_v4_reflected_eval[expression] PASSED                   [ 44%]
+test_xss.py::test_v4_reflected_eval[break-call] PASSED                   [ 48%]
+test_xss.py::test_v4_reflected_eval[break-string] PASSED                 [ 51%]
+test_xss.py::test_v4_reflected_eval_keeps_function PASSED                [ 55%]
+test_xss.py::test_v5_stored_blog[script] PASSED                          [ 59%]
+test_xss.py::test_v5_stored_blog[img-onerror] PASSED                     [ 62%]
+test_xss.py::test_v5_stored_blog_keeps_function PASSED                   [ 66%]
+test_xss.py::test_v6_stored_user_agent PASSED                            [ 70%]
+test_xss.py::test_v6_stored_user_agent_keeps_function PASSED             [ 74%]
+test_xss.py::test_v7_dom_ajax_json[innerhtml] PASSED                     [ 77%]
+test_xss.py::test_v7_dom_ajax_json[break-json-eval] PASSED               [ 81%]
+test_xss.py::test_v7_ajax_endpoint_not_html PASSED                       [ 85%]
+test_xss.py::test_v7_dom_ajax_keeps_function PASSED                      [ 88%]
+test_xss.py::test_session_cookie_httponly[/login.php] PASSED             [ 92%]
+test_xss.py::test_session_cookie_httponly[/portal.php] PASSED            [ 96%]
+test_xss.py::test_session_cookie_httponly[/xss_get.php] PASSED           [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /tests/results/fixed.xml -----------------
+=========================== short test summary info ============================
+PASSED test_xss.py::test_v1_reflected_get_html_body[script]
+PASSED test_xss.py::test_v1_reflected_get_html_body[img-onerror]
+PASSED test_xss.py::test_v1_reflected_get_html_body[svg-onload]
+PASSED test_xss.py::test_v1_reflected_get_keeps_function
+PASSED test_xss.py::test_v2_reflected_json_script_context[break-string]
+PASSED test_xss.py::test_v2_reflected_json_script_context[close-script]
+PASSED test_xss.py::test_v2_reflected_json_script_context[innerhtml]
+PASSED test_xss.py::test_v2_reflected_json_keeps_function
+PASSED test_xss.py::test_v3_reflected_href_attribute[break-tag]
+PASSED test_xss.py::test_v3_reflected_href_attribute[event-attribute]
+PASSED test_xss.py::test_v3_reflected_href_keeps_function
+PASSED test_xss.py::test_v4_reflected_eval[expression]
+PASSED test_xss.py::test_v4_reflected_eval[break-call]
+PASSED test_xss.py::test_v4_reflected_eval[break-string]
+PASSED test_xss.py::test_v4_reflected_eval_keeps_function
+PASSED test_xss.py::test_v5_stored_blog[script]
+PASSED test_xss.py::test_v5_stored_blog[img-onerror]
+PASSED test_xss.py::test_v5_stored_blog_keeps_function
+PASSED test_xss.py::test_v6_stored_user_agent
+PASSED test_xss.py::test_v6_stored_user_agent_keeps_function
+PASSED test_xss.py::test_v7_dom_ajax_json[innerhtml]
+PASSED test_xss.py::test_v7_dom_ajax_json[break-json-eval]
+PASSED test_xss.py::test_v7_ajax_endpoint_not_html
+PASSED test_xss.py::test_v7_dom_ajax_keeps_function
+PASSED test_xss.py::test_session_cookie_httponly[/login.php]
+PASSED test_xss.py::test_session_cookie_httponly[/portal.php]
+PASSED test_xss.py::test_session_cookie_httponly[/xss_get.php]
+============================= 27 passed in 32.77s ==============================
